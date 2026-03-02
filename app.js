@@ -211,7 +211,10 @@ function renderSermonView() {
     let html = `
         <div class="nav-bar">
             <button class="back-btn" onclick="navigateTo('series')">Back</button>
-            <button class="action-btn" onclick="deleteCurrentSermon()" style="color: var(--danger-color);">Delete</button>
+            <div>
+                <button class="action-btn" onclick="exportToPDF()" style="margin-right: 16px;">Export PDF</button>
+                <button class="action-btn" onclick="deleteCurrentSermon()" style="color: var(--danger-color);">Delete</button>
+            </div>
         </div>
 
         <div class="sermon-header">
@@ -223,8 +226,8 @@ function renderSermonView() {
             <input type="text" class="scripture-input" id="sermon-scripture" value="${escapeHTML(sermon.scripture)}" placeholder="e.g. John 3:16">
         </div>
 
-        <h2>Outline</h2>
-        <div class="points-container" id="points-container">
+        <h2>Mind Map Outline</h2>
+        <div class="mind-map-container" id="points-container">
     `;
 
     sermon.points.forEach((point, index) => {
@@ -233,7 +236,7 @@ function renderSermonView() {
 
     html += `
         </div>
-        <button class="btn-secondary" onclick="addPoint()">+ Add Point</button>
+        <button class="btn-secondary" onclick="addPoint()">+ Add Point Bubble</button>
     `;
 
     return html;
@@ -241,35 +244,37 @@ function renderSermonView() {
 
 function renderPoint(point, index) {
     return `
-        <div class="point-card" data-id="${point.id}">
-            <div class="point-header" onclick="togglePoint('${point.id}')" id="header-${point.id}">
-                <div class="point-number">${index + 1}.</div>
+        <div class="mind-map-node" id="node-${point.id}">
+            <div class="point-bubble" onclick="togglePoint('${point.id}')">
+                <div class="point-number">${index + 1}</div>
                 <input type="text" class="point-title" id="title-${point.id}" value="${escapeHTML(point.title)}" placeholder="Main Point" onclick="event.stopPropagation()">
-                <div class="point-toggle">▼</div>
+                <div class="point-toggle">›</div>
             </div>
 
-            <div class="point-content" id="content-${point.id}">
-                <div class="subpoint">
-                    <div class="subpoint-label"><span class="subpoint-letter">A.</span> Explanation</div>
+            <div class="subpoints-container">
+                <div class="subpoint-bubble">
+                    <div class="subpoint-label"><span class="subpoint-letter">A</span> Explanation</div>
                     <textarea class="subpoint-input" id="sub-A-${point.id}" placeholder="Explain the point...">${escapeHTML(point.subpoints.A)}</textarea>
                 </div>
 
-                <div class="subpoint">
-                    <div class="subpoint-label"><span class="subpoint-letter">B.</span> Validation</div>
+                <div class="subpoint-bubble">
+                    <div class="subpoint-label"><span class="subpoint-letter">B</span> Validation</div>
                     <textarea class="subpoint-input" id="sub-B-${point.id}" placeholder="Scriptural or logical backing...">${escapeHTML(point.subpoints.B)}</textarea>
                 </div>
 
-                <div class="subpoint">
-                    <div class="subpoint-label"><span class="subpoint-letter">C.</span> Illustration</div>
+                <div class="subpoint-bubble">
+                    <div class="subpoint-label"><span class="subpoint-letter">C</span> Illustration</div>
                     <textarea class="subpoint-input" id="sub-C-${point.id}" placeholder="A story or example...">${escapeHTML(point.subpoints.C)}</textarea>
                 </div>
 
-                <div class="subpoint">
-                    <div class="subpoint-label"><span class="subpoint-letter">D.</span> Application</div>
+                <div class="subpoint-bubble">
+                    <div class="subpoint-label"><span class="subpoint-letter">D</span> Application</div>
                     <textarea class="subpoint-input" id="sub-D-${point.id}" placeholder="How does this apply to life?">${escapeHTML(point.subpoints.D)}</textarea>
                 </div>
 
-                <button class="btn-danger" onclick="removePoint('${point.id}')">Remove Point</button>
+                <div class="point-actions">
+                    <button class="btn-danger" onclick="removePoint('${point.id}')">Remove Bubble</button>
+                </div>
             </div>
         </div>
     `;
@@ -319,12 +324,10 @@ function attachSermonListeners() {
 // Interactive Editor Functions
 
 function togglePoint(id) {
-    const header = document.getElementById(`header-${id}`);
-    const content = document.getElementById(`content-${id}`);
+    const node = document.getElementById(`node-${id}`);
 
-    if (header && content) {
-        header.classList.toggle('expanded');
-        content.classList.toggle('active');
+    if (node) {
+        node.classList.toggle('expanded');
     }
 }
 
@@ -359,11 +362,72 @@ function deleteCurrentSermon() {
     }
 }
 
+function exportToPDF() {
+    const sermon = appData.sermons[activeSermonId];
+    if (!sermon) return;
+
+    // Create a temporary, clean container for the PDF
+    const tempContainer = document.createElement('div');
+    tempContainer.style.padding = '40px';
+    tempContainer.style.color = 'black'; // PDFs are usually better with black text on white
+    tempContainer.style.backgroundColor = 'white';
+    tempContainer.style.fontFamily = 'Helvetica, Arial, sans-serif';
+
+    let html = `
+        <div style="margin-bottom: 30px; border-bottom: 2px solid #ccc; padding-bottom: 10px;">
+            <h1 style="font-size: 32px; margin: 0 0 10px 0;">${escapeHTML(sermon.title) || 'Untitled Sermon'}</h1>
+            <div style="font-size: 18px; color: #555; font-weight: bold;">Scripture Focus: ${escapeHTML(sermon.scripture) || 'None'}</div>
+        </div>
+    `;
+
+    sermon.points.forEach((point, index) => {
+        html += `
+            <div style="margin-bottom: 25px; page-break-inside: avoid;">
+                <h2 style="font-size: 22px; color: #0a84ff; margin: 0 0 15px 0; border-bottom: 1px solid #eee; padding-bottom: 5px;">
+                    ${index + 1}. ${escapeHTML(point.title) || 'Untitled Point'}
+                </h2>
+        `;
+
+        ['A', 'B', 'C', 'D'].forEach(letter => {
+            const val = point.subpoints[letter];
+            if (val && val.trim().length > 0) {
+                const label = letter === 'A' ? 'Explanation' :
+                              letter === 'B' ? 'Validation' :
+                              letter === 'C' ? 'Illustration' : 'Application';
+
+                html += `
+                    <div style="margin-bottom: 12px; margin-left: 20px;">
+                        <div style="font-weight: bold; font-size: 14px; color: #666; margin-bottom: 4px;">${letter}. ${label}</div>
+                        <div style="font-size: 16px; line-height: 1.5; white-space: pre-wrap;">${escapeHTML(val)}</div>
+                    </div>
+                `;
+            }
+        });
+
+        html += `</div>`;
+    });
+
+    tempContainer.innerHTML = html;
+
+    // html2pdf options
+    const opt = {
+        margin:       0.5,
+        filename:     `${sermon.title || 'Sermon'}.pdf`,
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2 },
+        jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+    };
+
+    // Use the library to save it
+    html2pdf().set(opt).from(tempContainer).save();
+}
+
 // Make globally available
 window.togglePoint = togglePoint;
 window.addPoint = addPoint;
 window.removePoint = removePoint;
 window.deleteCurrentSermon = deleteCurrentSermon;
+window.exportToPDF = exportToPDF;
 
 
 // --- Modals & Prompts ---
