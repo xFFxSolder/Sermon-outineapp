@@ -207,38 +207,84 @@ textarea {
     background-color: rgba(255,255,255,0.05) !important;
 }
 
-/* Points System */
-.points-container {
+/* Cool Mind Map Layout */
+.mind-map-container {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 40px;
+    padding: 20px 0;
+    overflow-x: auto;
+    /* Add padding to the right so scrolling looks good */
+    padding-right: 20px;
+    /* Custom scrollbar for mind map area */
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color) transparent;
 }
 
-.point-card {
-    background-color: var(--card-bg);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
+.mind-map-node {
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+    gap: 40px; /* Space between main bubble and sub-bubbles */
 }
 
-.point-header {
+/* Connection line from main point to sub-points container */
+.mind-map-node::before {
+    content: '';
+    position: absolute;
+    left: 280px; /* Width of main bubble */
+    top: 36px; /* Half of main bubble height */
+    width: 40px;
+    height: 2px;
+    background-color: var(--border-color);
+    z-index: 0;
+    display: none; /* Hidden by default, shown when expanded */
+}
+
+.mind-map-node.expanded::before {
+    display: block;
+}
+
+/* Main Point Bubble */
+.point-bubble {
+    background: linear-gradient(145deg, #1f1f21, #18181a);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 16px 20px;
+    width: 280px;
+    min-width: 280px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05);
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
-    padding: 16px;
     cursor: pointer;
-    user-select: none;
-    border-bottom: 1px solid transparent;
-    transition: background-color 0.2s;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
 }
 
-.point-header.expanded {
-    border-bottom-color: var(--border-color);
+.point-bubble:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.05);
+    border-color: #48484a;
+}
+
+.mind-map-node.expanded .point-bubble {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 15px rgba(10, 132, 255, 0.15), inset 0 1px 0 rgba(255,255,255,0.05);
 }
 
 .point-number {
-    font-size: 17px;
-    font-weight: 600;
+    font-size: 20px;
+    font-weight: 700;
     color: var(--accent-color);
-    width: 24px;
+    margin-right: 12px;
+    background: rgba(10, 132, 255, 0.1);
+    width: 36px;
+    height: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
 }
 
 .point-title {
@@ -249,6 +295,7 @@ textarea {
     border: none;
     color: var(--text-primary);
     outline: none;
+    width: 100%;
 }
 
 .point-title::placeholder {
@@ -257,52 +304,115 @@ textarea {
 
 .point-toggle {
     color: var(--text-secondary);
-    font-size: 14px;
-    transition: transform 0.3s;
+    font-size: 20px;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
 }
 
-.expanded .point-toggle {
-    transform: rotate(180deg);
+.mind-map-node.expanded .point-toggle {
+    transform: rotate(90deg);
+    color: var(--accent-color);
 }
 
-.point-content {
+/* Sub-points container */
+.subpoints-container {
     display: none;
+    flex-direction: column;
+    gap: 24px;
+    position: relative;
+    padding-left: 20px; /* Space for the vertical line */
+}
+
+.mind-map-node.expanded .subpoints-container {
+    display: flex;
+}
+
+/* Vertical line connecting sub-points */
+.subpoints-container::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 36px;
+    bottom: 36px; /* Connects from first to last child vertically */
+    width: 2px;
+    background-color: var(--border-color);
+    z-index: 0;
+}
+
+/* Individual Sub-point Bubbles */
+.subpoint-bubble {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
     padding: 16px;
-    background-color: rgba(0,0,0,0.2);
+    width: 320px;
+    min-width: 320px;
+    position: relative;
+    z-index: 1;
+    transition: box-shadow 0.2s;
 }
 
-.point-content.active {
-    display: block;
+.subpoint-bubble:focus-within {
+    border-color: var(--text-secondary);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
 }
 
-/* Sub-points */
-.subpoint {
-    margin-bottom: 16px;
-}
-
-.subpoint:last-child {
-    margin-bottom: 0;
+/* Horizontal line from vertical stem to sub-bubble */
+.subpoint-bubble::before {
+    content: '';
+    position: absolute;
+    left: -20px;
+    top: 36px; /* Half of initial bubble height approx */
+    width: 20px;
+    height: 2px;
+    background-color: var(--border-color);
+    z-index: 0;
 }
 
 .subpoint-label {
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 15px;
-    font-weight: 600;
+    font-size: 14px;
+    font-weight: 700;
     color: var(--text-secondary);
-    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
 }
 
 .subpoint-letter {
     color: var(--accent-color);
+    background: rgba(10, 132, 255, 0.1);
+    width: 24px;
+    height: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    font-size: 13px;
 }
 
 .subpoint-input {
     font-size: 15px !important;
-    padding: 10px 12px !important;
+    padding: 0 !important;
     margin-bottom: 0 !important;
     min-height: 80px;
+    background: transparent !important;
+    border: none !important;
+}
+
+.subpoint-input:focus {
+    border: none !important;
+}
+
+.point-actions {
+    margin-top: 16px;
+    text-align: right;
 }
 
 /* Buttons */
