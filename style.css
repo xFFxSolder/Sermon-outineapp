@@ -1,0 +1,627 @@
+/* Apple-inspired Dark Mode styling for iPad */
+:root {
+    --bg-color: #000000;
+    --card-bg: #1c1c1e;
+    --card-bg-hover: #2c2c2e;
+    --text-primary: #ffffff;
+    --text-secondary: #8e8e93;
+    --accent-color: #0a84ff;
+    --border-color: #38383a;
+    --danger-color: #ff453a;
+    --radius-lg: 16px;
+    --radius-md: 10px;
+<<<<<<< Updated upstream
+=======
+
+    /* Bubble scaling */
+    --bubble-scale: 1;
+    --base-main-width: 280px;
+    --base-sub-width: 320px;
+>>>>>>> Stashed changes
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none; /* Prevent pull-to-refresh bouncing on iPad */
+}
+
+#app-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    padding-top: max(20px, env(safe-area-inset-top));
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Headers */
+h1 {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+}
+
+h2 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+/* Navigation Bar */
+.nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    min-height: 44px;
+}
+
+.back-btn {
+    color: var(--accent-color);
+    background: none;
+    border: none;
+    font-size: 17px;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    padding: 8px 0;
+}
+
+.back-btn::before {
+    content: "‹";
+    font-size: 28px;
+    line-height: 1;
+    margin-top: -4px;
+}
+
+.action-btn {
+    color: var(--accent-color);
+    background: none;
+    border: none;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 8px 0;
+}
+
+/* Lists (Series & Sermons) */
+.list-container {
+    background-color: var(--card-bg);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.list-item:last-child {
+    border-bottom: none;
+}
+
+.list-item:active {
+    background-color: var(--card-bg-hover);
+}
+
+.list-item-title {
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.list-item-subtitle {
+    font-size: 15px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+.list-item-chevron::after {
+    content: "›";
+    color: var(--text-secondary);
+    font-size: 24px;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-secondary);
+}
+
+/* Form Inputs */
+input[type="text"], textarea {
+    width: 100%;
+    background-color: var(--card-bg);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 17px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s;
+}
+
+input[type="text"]:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Sermon Editor Specifics */
+.sermon-header {
+    margin-bottom: 24px;
+}
+
+.sermon-title-input {
+    font-size: 28px !important;
+    font-weight: 700;
+    background: transparent !important;
+    padding: 8px 0 !important;
+    margin-bottom: 8px !important;
+    border-radius: 0 !important;
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+.sermon-title-input:focus {
+    border-bottom-color: var(--accent-color) !important;
+}
+
+.scripture-box {
+    background-color: var(--card-bg);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+.scripture-label {
+    font-size: 13px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.scripture-input {
+    margin-bottom: 0 !important;
+    background-color: rgba(255,255,255,0.05) !important;
+}
+
+/* Cool Mind Map Layout */
+.mind-map-container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 20px 0;
+    overflow-x: auto;
+    /* Add padding to the right so scrolling looks good */
+    padding-right: 20px;
+    /* Custom scrollbar for mind map area */
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color) transparent;
+}
+
+.mind-map-node {
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+    gap: 40px; /* Space between main bubble and sub-bubbles */
+}
+
+/* Connection line from main point to sub-points container */
+.mind-map-node::before {
+    content: '';
+    position: absolute;
+<<<<<<< Updated upstream
+    left: 280px; /* Width of main bubble */
+    top: 36px; /* Half of main bubble height */
+=======
+    left: calc(var(--base-main-width) * var(--bubble-scale)); /* Width of scaled main bubble */
+    top: calc(36px * var(--bubble-scale)); /* Half of scaled main bubble height */
+>>>>>>> Stashed changes
+    width: 40px;
+    height: 2px;
+    background-color: var(--border-color);
+    z-index: 0;
+    display: none; /* Hidden by default, shown when expanded */
+}
+
+.mind-map-node.expanded::before {
+    display: block;
+}
+
+/* Main Point Bubble */
+.point-bubble {
+    background: linear-gradient(145deg, #1f1f21, #18181a);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+<<<<<<< Updated upstream
+    padding: 16px 20px;
+    width: 280px;
+    min-width: 280px;
+=======
+    padding: calc(16px * var(--bubble-scale)) calc(20px * var(--bubble-scale));
+    width: calc(var(--base-main-width) * var(--bubble-scale));
+    min-width: calc(var(--base-main-width) * var(--bubble-scale));
+>>>>>>> Stashed changes
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05);
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+<<<<<<< Updated upstream
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+=======
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, width 0.3s, min-width 0.3s, padding 0.3s;
+>>>>>>> Stashed changes
+}
+
+.point-bubble:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.05);
+    border-color: #48484a;
+}
+
+.mind-map-node.expanded .point-bubble {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 15px rgba(10, 132, 255, 0.15), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+.point-number {
+<<<<<<< Updated upstream
+    font-size: 20px;
+=======
+    font-size: calc(20px * var(--bubble-scale));
+>>>>>>> Stashed changes
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-right: 12px;
+    background: rgba(10, 132, 255, 0.1);
+<<<<<<< Updated upstream
+    width: 36px;
+    height: 36px;
+=======
+    width: calc(36px * var(--bubble-scale));
+    height: calc(36px * var(--bubble-scale));
+>>>>>>> Stashed changes
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+<<<<<<< Updated upstream
+=======
+    transition: width 0.3s, height 0.3s, font-size 0.3s;
+>>>>>>> Stashed changes
+}
+
+.point-title {
+    flex-grow: 1;
+<<<<<<< Updated upstream
+    font-size: 17px;
+=======
+    font-size: calc(17px * var(--bubble-scale));
+>>>>>>> Stashed changes
+    font-weight: 500;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    outline: none;
+    width: 100%;
+<<<<<<< Updated upstream
+=======
+    transition: font-size 0.3s;
+>>>>>>> Stashed changes
+}
+
+.point-title::placeholder {
+    color: var(--text-secondary);
+}
+
+.point-toggle {
+    color: var(--text-secondary);
+    font-size: 20px;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+}
+
+.mind-map-node.expanded .point-toggle {
+    transform: rotate(90deg);
+    color: var(--accent-color);
+}
+
+/* Sub-points container */
+.subpoints-container {
+    display: none;
+    flex-direction: column;
+    gap: 24px;
+    position: relative;
+    padding-left: 20px; /* Space for the vertical line */
+}
+
+.mind-map-node.expanded .subpoints-container {
+    display: flex;
+}
+
+/* Vertical line connecting sub-points */
+.subpoints-container::before {
+    content: '';
+    position: absolute;
+    left: 0;
+<<<<<<< Updated upstream
+    top: 36px;
+    bottom: 36px; /* Connects from first to last child vertically */
+=======
+    top: calc(36px * var(--bubble-scale));
+    bottom: calc(36px * var(--bubble-scale)); /* Connects from first to last child vertically */
+>>>>>>> Stashed changes
+    width: 2px;
+    background-color: var(--border-color);
+    z-index: 0;
+}
+
+/* Individual Sub-point Bubbles */
+.subpoint-bubble {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+<<<<<<< Updated upstream
+    padding: 16px;
+    width: 320px;
+    min-width: 320px;
+    position: relative;
+    z-index: 1;
+    transition: box-shadow 0.2s;
+=======
+    padding: calc(16px * var(--bubble-scale));
+    width: calc(var(--base-sub-width) * var(--bubble-scale));
+    min-width: calc(var(--base-sub-width) * var(--bubble-scale));
+    position: relative;
+    z-index: 1;
+    transition: box-shadow 0.2s, width 0.3s, min-width 0.3s, padding 0.3s;
+>>>>>>> Stashed changes
+}
+
+.subpoint-bubble:focus-within {
+    border-color: var(--text-secondary);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* Horizontal line from vertical stem to sub-bubble */
+.subpoint-bubble::before {
+    content: '';
+    position: absolute;
+    left: -20px;
+<<<<<<< Updated upstream
+    top: 36px; /* Half of initial bubble height approx */
+=======
+    top: calc(36px * var(--bubble-scale)); /* Half of initial bubble height approx */
+>>>>>>> Stashed changes
+    width: 20px;
+    height: 2px;
+    background-color: var(--border-color);
+    z-index: 0;
+}
+
+.subpoint-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+<<<<<<< Updated upstream
+    font-size: 14px;
+=======
+    font-size: calc(14px * var(--bubble-scale));
+>>>>>>> Stashed changes
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+<<<<<<< Updated upstream
+=======
+    transition: font-size 0.3s;
+>>>>>>> Stashed changes
+}
+
+.subpoint-letter {
+    color: var(--accent-color);
+    background: rgba(10, 132, 255, 0.1);
+<<<<<<< Updated upstream
+    width: 24px;
+    height: 24px;
+=======
+    width: calc(24px * var(--bubble-scale));
+    height: calc(24px * var(--bubble-scale));
+>>>>>>> Stashed changes
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+<<<<<<< Updated upstream
+    font-size: 13px;
+}
+
+.subpoint-input {
+    font-size: 15px !important;
+    padding: 0 !important;
+    margin-bottom: 0 !important;
+    min-height: 80px;
+    background: transparent !important;
+    border: none !important;
+=======
+    font-size: calc(13px * var(--bubble-scale));
+    transition: width 0.3s, height 0.3s, font-size 0.3s;
+}
+
+.subpoint-input {
+    font-size: calc(15px * var(--bubble-scale)) !important;
+    padding: 0 !important;
+    margin-bottom: 0 !important;
+    min-height: calc(80px * var(--bubble-scale));
+    background: transparent !important;
+    border: none !important;
+    transition: font-size 0.3s;
+>>>>>>> Stashed changes
+}
+
+.subpoint-input:focus {
+    border: none !important;
+}
+
+.point-actions {
+    margin-top: 16px;
+    text-align: right;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 14px 20px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 24px;
+    margin-bottom: 24px;
+}
+
+.btn-secondary {
+    background-color: var(--card-bg);
+    color: var(--accent-color);
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 14px 20px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 16px;
+}
+
+.btn-danger {
+    color: var(--danger-color);
+    background: none;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+    padding: 8px;
+    margin-top: 8px;
+}
+
+/* Modals / Prompts */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0,0,0,0.5);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    background-color: #252525;
+    border-radius: 14px;
+    width: 270px;
+    overflow: hidden;
+    text-align: center;
+    transform: scale(0.9);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-overlay.active .modal-content {
+    transform: scale(1);
+}
+
+.modal-title {
+    font-size: 17px;
+    font-weight: 600;
+    padding: 20px 16px 8px;
+}
+
+.modal-body {
+    padding: 0 16px 20px;
+}
+
+.modal-input {
+    background-color: #000;
+    border: 1px solid #38383a;
+    border-radius: 6px;
+    padding: 6px 8px;
+    color: white;
+    font-size: 13px;
+    width: 100%;
+    margin-top: 12px;
+}
+
+.modal-actions {
+    display: flex;
+    border-top: 1px solid #38383a;
+}
+
+.modal-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 12px;
+    font-size: 17px;
+    color: var(--accent-color);
+    cursor: pointer;
+}
+
+.modal-btn.cancel {
+    font-weight: 400;
+    border-right: 1px solid #38383a;
+}
+
+.modal-btn.confirm {
+    font-weight: 600;
+}
